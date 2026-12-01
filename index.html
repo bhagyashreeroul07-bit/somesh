@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost & Found - Student Community Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+:root{--purple:#7c3aed;--purple2:#a855f7;--red:#ef4444;--green:#16a34a}
+body{background:#f8f7ff;color:#1e1b4b}
+.hidden{display:none!important}
+.navbar{position:sticky;top:0;z-index:100;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 5%;box-shadow:0 2px 15px rgba(0,0,0,.08)}
+.logo{font-size:22px;font-weight:800;cursor:pointer}.logo span{color:var(--purple)}
+.navbar nav{display:flex;gap:22px}.navbar nav a{text-decoration:none;color:#333;font-weight:500;cursor:pointer}.navbar nav a:hover{color:var(--purple)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border:none;padding:11px 18px;border-radius:10px;font-weight:600;cursor:pointer}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,58,237,.35)}
+.btn-outline{background:#fff;border:2px solid var(--purple);color:var(--purple);padding:9px 16px;border-radius:10px;font-weight:600;cursor:pointer}
+.btn-white{background:#fff;color:var(--purple);border:none;padding:13px 20px;border-radius:12px;font-weight:700;cursor:pointer}
+.btn-dark{background:#1e1b4b;color:#fff;border:none;padding:13px 20px;border-radius:12px;font-weight:700;cursor:pointer}
+.btn-danger{background:var(--red);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+.btn-success{background:var(--green);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+.full{width:100%;margin-top:10px}.hamburger{display:none;font-size:22px;background:none;border:none;cursor:pointer}
+.page{display:none;padding:20px 5% 60px;max-width:1200px;margin:auto}.page.active{display:block}
+.hero{background:linear-gradient(135deg,#6d28d9,#a855f7,#ec4899);color:#fff;border-radius:22px;padding:42px 30px;text-align:center}
+.hero h1{font-size:32px;line-height:1.3}.hero h1 span{color:#fde68a}.hero p{margin:14px 0}
+.search-box{background:#fff;display:flex;padding:6px;border-radius:14px;max-width:600px;margin:18px auto;gap:6px}.search-box input{flex:1;border:none;outline:none;padding:12px;font-size:15px}.search-box button{background:var(--purple);color:#fff;border:none;padding:0 22px;border-radius:10px;cursor:pointer}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.stat-card{background:#fff;padding:20px;border-radius:16px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.05)}.stat-card h2{font-size:30px;color:var(--purple)}.stat-card.red h2{color:var(--red)}.stat-card.green h2{color:var(--green)}
+.section-title{font-size:24px;margin:18px 0 12px}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.filters input,.filters select{padding:11px 14px;border:1px solid #ddd;border-radius:10px;outline:none;flex:1;min-width:180px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.07)}.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(124,58,237,.18)}
+.card img{width:100%;height:180px;object-fit:cover;background:#ede9fe}.card-body{padding:16px}.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}.badge.Lost{background:#fee2e2;color:#b91c1c}.badge.Found{background:#dcfce7;color:#166534}.badge.Pending{background:#fef9c3;color:#854d0e}.badge.Approved{background:#dbeafe;color:#1e40af}.badge.Returned{background:#dcfce7;color:#166534}.badge.Rejected{background:#fee2e2;color:#b91c1c}
+.card-body h3{margin:8px 0 4px}.muted{color:#6b7280;font-size:13px}.card-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.how{margin-top:34px;background:#fff;padding:26px;border-radius:20px}.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}.how-card{text-align:center;padding:14px}.num{width:48px;height:48px;background:var(--purple);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;font-weight:800;font-size:20px}
+.form-card{background:#fff;max-width:620px;margin:20px auto;padding:26px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.08)}.form-card label{display:block;margin:14px 0 6px;font-weight:600;font-size:14px}.form-card input,.form-card select,.form-card textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;outline:none}.form-card textarea{min-height:90px;resize:vertical}
+.tabs{display:flex;gap:10px;margin:14px 0}.tab{flex:1;padding:10px;border:1px solid #ddd;background:#f3f4f6;border-radius:10px;cursor:pointer}.tab.active{background:var(--purple);color:#fff}
+.admin-stats{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.admin-stats span{background:#fff;padding:10px 16px;border-radius:10px;font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}.modal-box{background:#fff;width:100%;max-width:440px;padding:22px;border-radius:18px}.modal-box textarea,.modal-box input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:8px 0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 20px;border-radius:12px;z-index:300;display:none;max-width:90%;text-align:center}
+footer{text-align:center;padding:20px;background:#1e1b4b;color:#fff;font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.how-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.navbar nav{display:none}.navbar nav.open{display:flex;flex-direction:column;position:absolute;top:62px;left:0;right:0;background:#fff;padding:16px}.hamburger{display:block}.grid,.how-grid{grid-template-columns:1fr}.hero h1{font-size:24px}.stats{grid-template-columns:1fr 1fr}.search-box{flex-direction:column}.search-box button{padding:12px}}
+</style>
+</head>
+<body>
+<header class="navbar">
+<div class="logo" onclick="showPage('home')">🎒 <span>Lost</span>&Found</div>
+<nav id="navLinks">
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('lost')">Lost Items</a>
+<a onclick="showPage('found')">Found Items</a>
+<a onclick="showPage('report')">Report Item</a>
+<a onclick="showPage('admin')">Admin</a>
+</nav>
+<div class="nav-right">
+<span id="userNameDisplay"></span>
+<button id="loginBtn" class="btn-outline" onclick="showPage('auth')">Login</button>
+<button id="logoutBtn" class="btn-outline hidden" onclick="logout()">Logout</button>
+<button class="btn-primary" onclick="showPage('report')">+ Report</button>
+<button class="hamburger" onclick="toggleMenu()">☰</button>
+</div>
+</header>
+<main>
+<section id="page-home" class="page active">
+<div class="hero">
+<h1>Lost Something? <span>Found Something?</span><br>Help Your Campus Family.</h1>
+<p>Report lost & found items in your school, college or university in 1 minute. No phone number is shown publicly.</p>
+<div class="search-box"><input type="text" id="homeSearch" placeholder="Search - e.g. Wallet, ID Card, Laptop, Keys..." oninput="homeSearchItems(this.value)"><button onclick="showPage('lost')">Search</button></div>
+<div class="hero-btns"><button class="btn-white" onclick="goReport('Lost')">I Lost Something 😔</button><button class="btn-dark" onclick="goReport('Found')">I Found Something 😊</button></div>
+</div>
+<div class="stats">
+<div class="stat-card"><h2 id="statTotal">0</h2><p>Total Reports</p></div>
+<div class="stat-card red"><h2 id="statLost">0</h2><p>Lost Items</p></div>
+<div class="stat-card green"><h2 id="statFound">0</h2><p>Found Items</p></div>
+<div class="stat-card purple"><h2 id="statReturned">0</h2><p>Returned / Resolved</p></div>
+</div>
+<h2 class="section-title">Recently Reported</h2>
+<div class="filters"><select id="homeFilter" onchange="renderHome()"><option value="All">All Categories</option><option>Electronics</option><option>ID & Cards</option><option>Books</option><option>Bag & Accessories</option><option>Keys</option><option>Others</option></select></div>
+<div id="homeGrid" class="grid"></div>
+<div class="how"><h2>How It Works</h2><div class="how-grid">
+<div class="how-card"><div class="num">1</div><h3>Report</h3><p>Fill simple form with photo, date & general location. No home address.</p></div>
+<div class="how-card"><div class="num">2</div><h3>Admin Review</h3><p>Admin checks & approves. Inappropriate posts are rejected.</p></div>
+<div class="how-card"><div class="num">3</div><h3>Claim Securely</h3><p>Owner proves ownership by secret details. Contact shared only after approval.</p></div>
+<div class="how-card"><div class="num">4</div><h3>Returned</h3><p>Admin marks as Returned. Your item comes back to you.</p></div>
+</div></div>
+</section>
+<section id="page-lost" class="page">
+<h2 class="section-title">Lost Items 😔</h2>
+<div class="filters"><input type="text" placeholder="Search lost item..." oninput="renderLost(this.value)"><select onchange="renderLost('',this.value)"><option value="All">All Categories</option><option>Electronics</option><option>ID & Cards</option><option>Books</option><option>Bag & Accessories</option><option>Keys</option><option>Others</option></select></div>
+<div id="lostGrid" class="grid"></div>
+</section>
+<section id="page-found" class="page">
+<h2 class="section-title">Found Items 😊</h2>
+<div class="filters"><input type="text" placeholder="Search found item..." oninput="renderFound(this.value)"><select onchange="renderFound('',this.value)"><option value="All">All Categories</option><option>Electronics</option><option>ID & Cards</option><option>Books</option><option>Bag & Accessories</option><option>Keys</option><option>Others</option></select></div>
+<div id="foundGrid" class="grid"></div>
+</section>
+<section id="page-report" class="page">
+<div class="form-card">
+<h2>Report Lost / Found Item</h2><p class="muted">Do NOT write phone, home address or student ID in description. It will be hidden for safety.</p>
+<form onsubmit="submitReport(event)">
+<label>Item Name *</label><input id="rName" required placeholder="e.g. Black Wallet">
+<label>Type *</label><select id="rType"><option>Lost</option><option>Found</option></select>
+<label>Category *</label><select id="rCategory"><option>Electronics</option><option>ID & Cards</option><option>Books</option><option>Bag & Accessories</option><option>Keys</option><option>Others</option></select>
+<label>Description * (Secret proof - e.g. inside wallet what was there?)</label><textarea id="rDesc" required placeholder="Color, brand, special mark..."></textarea>
+<label>Date *</label><input type="date" id="rDate" required>
+<label>General Location * (e.g. Library, Canteen, Room 101)</label><input id="rLocation" required placeholder="Library">
+<label>Image (Optional - JPG/PNG only, max 2MB)</label><input type="file" id="rImage" accept="image/png,image/jpeg,image/jpg">
+<label>Your Name (Only for Admin, not public)</label><input id="rReporter" placeholder="Your Name">
+<button class="btn-primary full" type="submit">Submit Report For Review</button>
+</form><p id="reportMsg"></p>
+</div>
+</section>
+<section id="page-auth" class="page">
+<div class="form-card">
+<h2 id="authTitle">Student Login</h2>
+<div class="tabs"><button onclick="switchAuth('login')" class="tab active">Login</button><button onclick="switchAuth('register')" class="tab">Register</button></div>
+<form id="authForm" onsubmit="handleAuth(event)">
+<div id="regNameField" class="hidden"><label>Full Name *</label><input id="authName" placeholder="Your Full Name"></div>
+<label>College Email *</label><input type="email" id="authEmail" required placeholder="student@college.edu">
+<label>Password * (Min 6 chars)</label><input type="password" id="authPass" required minlength="6" placeholder="******">
+<button class="btn-primary full" type="submit" id="authBtn">Login</button>
+</form>
+<p class="muted">Demo Student: student@test.com / 123456<br>Demo Admin: admin@campus.edu / admin123</p><p id="authMsg"></p>
+</div>
+</section>
+<section id="page-admin" class="page">
+<h2 class="section-title">Admin Dashboard 🔐</h2><p class="muted">Only admin can see this. Login as admin@campus.edu / admin123</p>
+<div class="admin-stats"><span id="adminPending">Pending: 0</span><span id="adminApproved">Approved: 0</span><span id="adminClaims">Claims: 0</span></div>
+<h3>All Reports</h3><div id="adminGrid" class="grid"></div>
+<h3>Claim Requests</h3><div id="claimList"></div>
+</section>
+<div id="claimModal" class="modal hidden">
+<div class="modal-box"><h3>Claim This Item</h3><p>Prove ownership. Do NOT write phone number here. Admin will contact you.</p>
+<textarea id="claimProof" placeholder="E.g. My wallet had ... , My laptop brand / sticker..."></textarea>
+<input id="claimName" placeholder="Your Name">
+<button class="btn-primary full" onclick="submitClaim()">Submit Claim Request</button>
+<button class="btn-outline full" onclick="closeClaim()">Cancel</button></div>
+</div>
+<div id="toast"></div>
+</main>
+<footer>© 2026 Lost & Found - Student Community Portal | Made for School, College & University | Stay Honest, Help Others</footer>
+<script>
+// DATABASE STRUCTURE
+// users: {name,email,pass,role}
+// items: {id,name,type,category,desc,date,location,image,reporter,status}
+// claims: {id,itemId,itemName,claimer,proof,status}
+let items = JSON.parse(localStorage.getItem('lf_items') || 'null') || [
+{id:1,name:"Black Wallet",type:"Lost",category:"Bag & Accessories",desc:"Black leather wallet, has college ID inside. Lost near library.",date:"2026-11-28",location:"Central Library",image:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=600",reporter:"Rahul",status:"Approved",createdAt:Date.now()},
+{id:2,name:"HP Laptop Charger",type:"Found",category:"Electronics",desc:"Black HP charger 65W, found in Lab 2. Owner must tell cable mark.",date:"2026-11-29",location:"Computer Lab 2",image:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600",reporter:"Priya",status:"Approved",createdAt:Date.now()},
+{id:3,name:"Blue Water Bottle",type:"Found",category:"Others",desc:"Blue steel bottle, name sticker S.",date:"2026-11-30",location:"Canteen",image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600",reporter:"Aman",status:"Approved",createdAt:Date.now()},
+{id:4,name:"College ID Card - Ananya",type:"Lost",category:"ID & Cards",desc:"ID Card, MCA 2nd Year. Lost near bus stop.",date:"2026-11-27",location:"Main Gate",image:"https://images.unsplash.com/photo-1586953208448-b95a79798f2f?w=600",reporter:"Ananya",status:"Approved",createdAt:Date.now()},
+{id:5,name:"Maths Book - Discrete",type:"Lost",category:"Books",desc:"Discrete Mathematics by Rosen, name written inside.",date:"2026-11-26",location:"Room 101",image:"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600",reporter:"Suresh",status:"Pending",createdAt:Date.now()},
+{id:6,name:"Silver Key Set",type:"Found",category:"Keys",desc:"3 keys with red keychain, found near parking.",date:"2026-11-30",location:"Parking Area",image:"https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600",reporter:"Kiran",status:"Approved",createdAt:Date.now()}
+];
+let claims = JSON.parse(localStorage.getItem('lf_claims') || '[]');
+let currentUser = JSON.parse(localStorage.getItem('lf_user') || 'null');
+let claimItemId = null;
+let authMode = 'login';
+function save(){localStorage.setItem('lf_items',JSON.stringify(items));localStorage.setItem('lf_claims',JSON.stringify(claims));}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3000);}
+function showPage(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.getElementById('navLinks').classList.remove('open');if(p==='lost')renderLost();if(p==='found')renderFound();if(p==='admin')renderAdmin();if(p==='home')renderHome();window.scrollTo(0,0);}
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+function goReport(type){document.getElementById('rType').value=type;showPage('report');}
+function cardHTML(it,showAdmin=false){
+return `<div class="card"><img src="${it.image || 'https://via.placeholder.com/600x300?text=No+Image'}" onerror="this.src='https://via.placeholder.com/600x300?text=No+Image'"><div class="card-body"><span class="badge ${it.type}">${it.type}</span> <span class="badge ${it.status}">${it.status}</span><h3>${it.name}</h3><p class="muted">${it.category} • ${it.date}</p><p style="margin:8px 0">${it.desc}</p><p class="muted">📍 ${it.location} • 👤 Reported by: ${it.reporter || 'Student'} (Contact hidden)</p><div class="card-actions">${!showAdmin ? `<button class="btn-primary" onclick="openClaim(${it.id})">Claim This Item</button>` : ''}${showAdmin ? `${it.status==='Pending'?`<button class="btn-success" onclick="setStatus(${it.id},'Approved')">Approve</button><button class="btn-danger" onclick="setStatus(${it.id},'Rejected')">Reject</button>`:''}${it.status==='Approved'?`<button class="btn-success" onclick="setStatus(${it.id},'Returned')">Mark Returned</button>`:''}<button class="btn-danger" onclick="deleteItem(${it.id})">Delete</button>` : ''}</div></div></div>`;
+}
+function renderHome(){
+let cat=document.getElementById('homeFilter').value;
+let list=items.filter(i=>i.status==='Approved' && (cat==='All'||i.category===cat)).slice(-6).reverse();
+document.getElementById('homeGrid').innerHTML=list.map(i=>cardHTML(i)).join('')||'<p>No items yet. Be first to report.</p>';
+document.getElementById('statTotal').textContent=items.filter(i=>i.status!=='Rejected').length;
+document.getElementById('statLost').textContent=items.filter(i=>i.type==='Lost'&&i.status!=='Rejected').length;
+document.getElementById('statFound').textContent=items.filter(i=>i.type==='Found'&&i.status!=='Rejected').length;
+document.getElementById('statReturned').textContent=items.filter(i=>i.status==='Returned').length;
+updateUserUI();
+}
+function renderLost(q='',cat='All'){let list=items.filter(i=>i.type==='Lost'&&i.status==='Approved'&&(q===''||i.name.toLowerCase().includes(q.toLowerCase()))&&(cat==='All'||i.category===cat));document.getElementById('lostGrid').innerHTML=list.map(i=>cardHTML(i)).join('')||'<p>No lost items found.</p>';}
+function renderFound(q='',cat='All'){let list=items.filter(i=>i.type==='Found'&&i.status==='Approved'&&(q===''||i.name.toLowerCase().includes(q.toLowerCase()))&&(cat==='All'||i.category===cat));document.getElementById('foundGrid').innerHTML=list.map(i=>cardHTML(i)).join('')||'<p>No found items found.</p>';}
+function homeSearchItems(v){showPage('lost');renderLost(v);}
+function submitReport(e){
+e.preventDefault();
+let name=document.getElementById('rName').value.trim();
+let desc=document.getElementById('rDesc').value.trim();
+if(name.length<3) return toast('Item name must be at least 3 letters');
+if(desc.length<10) return toast('Description must be at least 10 letters');
+if(/(\d{10}|[6-9]\d{9})/.test(desc)) return toast('Do NOT write phone number in description!');
+let file=document.getElementById('rImage').files[0];
+let done=(imgUrl)=>{
+items.push({id:Date.now(),name,type:document.getElementById('rType').value,category:document.getElementById('rCategory').value,desc,date:document.getElementById('rDate').value,location:document.getElementById('rLocation').value,image:imgUrl||'',reporter:document.getElementById('rReporter').value||'Student',status:'Pending',createdAt:Date.now()});
+save();toast('✅ Report submitted! Admin will review soon.');e.target.reset();document.getElementById('rDate').valueAsDate=new Date();renderHome();showPage('home');
+};
+if(file){if(file.size>2*1024*1024) return toast('Image must be less than 2MB');if(!file.type.startsWith('image/')) return toast('Only image files allowed');let r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(file);}else done('');
+}
+function switchAuth(mode){authMode=mode;document.getElementById('authTitle').textContent=mode==='login'?'Student Login':'Student Registration';document.getElementById('authBtn').textContent=mode==='login'?'Login':'Register';document.getElementById('regNameField').classList.toggle('hidden',mode==='login');document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',(mode==='login'&&i===0)||(mode==='register'&&i===1)));}
+function handleAuth(e){
+e.preventDefault();
+let email=document.getElementById('authEmail').value.trim().toLowerCase();
+let pass=document.getElementById('authPass').value;
+let users=JSON.parse(localStorage.getItem('lf_users')||'[]');
+if(authMode==='register'){
+let name=document.getElementById('authName').value.trim();
+if(!name) return toast('Enter your name');
+if(users.find(u=>u.email===email)) return toast('Email already registered. Please Login.');
+users.push({name,email,pass,role:'student'});localStorage.setItem('lf_users',JSON.stringify(users));toast('Registered! Now Login.');switchAuth('login');
+}else{
+if(email==='admin@campus.edu'&&pass==='admin123'){currentUser={name:'Admin',email,role:'admin'};}
+else if(email==='student@test.com'&&pass==='123456'){currentUser={name:'Demo Student',email,role:'student'};}
+else{let u=users.find(u=>u.email===email&&u.pass===pass);if(!u) return toast('Wrong email or password');currentUser=u;}
+localStorage.setItem('lf_user',JSON.stringify(currentUser));toast('Welcome '+currentUser.name);updateUserUI();showPage('home');
+}
+}
+function logout(){currentUser=null;localStorage.removeItem('lf_user');updateUserUI();toast('Logged out');showPage('home');}
+function updateUserUI(){
+document.getElementById('userNameDisplay').textContent=currentUser?('Hi, '+currentUser.name):'';
+document.getElementById('loginBtn').classList.toggle('hidden',!!currentUser);
+document.getElementById('logoutBtn').classList.toggle('hidden',!currentUser);
+}
+function openClaim(id){claimItemId=id;document.getElementById('claimModal').classList.remove('hidden');}
+function closeClaim(){document.getElementById('claimModal').classList.add('hidden');}
+function submitClaim(){
+let proof=document.getElementById('claimProof').value.trim();
+let name=document.getElementById('claimName').value.trim();
+if(proof.length<10) return toast('Write at least 10 letters proof');
+if(name.length<2) return toast('Enter your name');
+let it=items.find(i=>i.id===claimItemId);
+claims.push({id:Date.now(),itemId:claimItemId,itemName:it?it.name:'',claimer:name,proof,status:'Pending'});
+save();closeClaim();toast('Claim submitted! Admin will verify.');
+document.getElementById('claimProof').value='';document.getElementById('claimName').value='';
+}
+function renderAdmin(){
+if(!currentUser||currentUser.role!=='admin'){document.getElementById('adminGrid').innerHTML='<p style="background:#fee2e2;padding:16px;border-radius:12px">⛔ Please login as Admin to view dashboard. Use admin@campus.edu / admin123</p>';document.getElementById('claimList').innerHTML='';return;}
+document.getElementById('adminGrid').innerHTML=items.map(i=>cardHTML(i,true)).join('');
+document.getElementById('adminPending').textContent='Pending: '+items.filter(i=>i.status==='Pending').length;
+document.getElementById('adminApproved').textContent='Approved: '+items.filter(i=>i.status==='Approved').length;
+document.getElementById('adminClaims').textContent='Claims: '+claims.length;
+document.getElementById('claimList').innerHTML=claims.map(c=>`<div class="card" style="padding:16px;margin-bottom:10px"><b>${c.itemName}</b> - Claimer: ${c.claimer} - Status: ${c.status}<br>Proof: ${c.proof}<br><button class="btn-success" onclick="setClaim(${c.id},'Approved')">Approve Claim</button> <button class="btn-danger" onclick="setClaim(${c.id},'Rejected')">Reject</button></div>`).join('')||'<p>No claims yet.</p>';
+}
+function setStatus(id,s){let it=items.find(i=>i.id===id);if(it){it.status=s;save();renderAdmin();renderHome();toast('Status updated to '+s);}}
+function deleteItem(id){if(confirm('Delete this report?')){items=items.filter(i=>i.id!==id);save();renderAdmin();renderHome();}}
+function setClaim(id,s){let c=claims.find(x=>x.id===id);if(c){c.status=s;save();renderAdmin();toast('Claim '+s);}}
+document.getElementById('rDate').valueAsDate=new Date();
+renderHome();
+</script>
+</body>
+</html>
