@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost & Found | Student Community Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f7f5fc;
+    color: #29213d;
+}
+
+/* NAVBAR */
+
+header {
+    background: white;
+    padding: 17px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #7045c6;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+nav button:hover {
+    color: #7045c6;
+}
+
+/* BUTTONS */
+
+.btn {
+    background: #7045c6;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #4c2a96;
+}
+
+/* HERO */
+
+.hero {
+    margin: 30px auto;
+    width: 90%;
+    padding: 55px 35px;
+    background: linear-gradient(120deg,#38216f,#8158d8);
+    color: white;
+    border-radius: 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+/* SEARCH */
+
+.search {
+    width: 90%;
+    margin: 25px auto;
+    display: flex;
+    gap: 10px;
+}
+
+.search input {
+    flex: 1;
+}
+
+/* INPUTS */
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #7045c6;
+}
+
+/* STATISTICS */
+
+.stats {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.stat {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+}
+
+.stat h2 {
+    color: #7045c6;
+    font-size: 30px;
+}
+
+/* SECTIONS */
+
+.section {
+    width: 90%;
+    margin: 40px auto;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+/* ITEM CARDS */
+
+.items {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card-content h3 {
+    margin: 10px 0;
+}
+
+.card-content p {
+    color: #777;
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+/* FORMS */
+
+.form-box {
+    background: white;
+    width: 90%;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.form-box h2 {
+    margin-bottom: 20px;
+    color: #7045c6;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* HOW IT WORKS */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.step {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+/* FOOTER */
+
+footer {
+    background: #29164f;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:768px) {
+
+    header {
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .items {
+        grid-template-columns: 1fr;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .search {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">🔎 Lost & Found</div>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="filterType('Lost')">Lost Items</button>
+        <button onclick="filterType('Found')">Found Items</button>
+        <button onclick="showPage('report')">Report Item</button>
+        <button onclick="showPage('admin')">Admin</button>
+    </nav>
+
+    <div>
+        <button class="btn" id="loginBtn" onclick="showPage('login')">
+            Login
+        </button>
+        <button class="btn hidden" id="logoutBtn" onclick="logout()">
+            Logout
+        </button>
+    </div>
+
+</header>
+
+<!-- HOME PAGE -->
+
+<div id="home">
+
+    <section class="hero">
+
+        <h1>Lost Something?<br>Let's Find It Together!</h1>
+
+        <p>
+            Welcome to the Lost & Found Student Community Portal.
+            A platform where students can report lost belongings,
+            discover found items and reconnect with their belongings.
+        </p>
+
+        <button class="btn" onclick="showPage('report')">
+            + Report an Item
+        </button>
+
+    </section>
+
+    <div class="search">
+
+        <input type="text"
+        id="searchInput"
+        placeholder="Search for lost or found items..."
+        oninput="searchItems()">
+
+        <button class="btn" onclick="searchItems()">Search</button>
+
+    </div>
+
+    <section class="stats">
+
+        <div class="stat">
+            <h2 id="totalCount">0</h2>
+            <p>Total Reports</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="lostCount">0</h2>
+            <p>Lost Items</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="foundCount">0</h2>
+            <p>Found Items</p>
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2>Recently Reported Items</h2>
+
+        <div class="items" id="itemContainer"></div>
+
+    </section>
+
+    <section class="section">
+
+        <h2>How It Works</h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <h3>📝 Report</h3>
+                <p>Report your lost or found belongings.</p>
+            </div>
+
+            <div class="step">
+                <h3>🔍 Search</h3>
+                <p>Search and discover reported belongings.</p>
+            </div>
+
+            <div class="step">
+                <h3>🤝 Reconnect</h3>
+                <p>Request verification and get your item back.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- LOGIN PAGE -->
+
+<div id="login" class="hidden">
+
+    <div class="form-box">
+
+        <h2>Student Login</h2>
+
+        <form id="loginForm">
+
+            <input type="email" id="loginEmail"
+            placeholder="Email Address" required>
+
+            <input type="password" id="loginPassword"
+            placeholder="Password" required>
+
+            <button class="btn" type="submit">Login</button>
+
+        </form>
+
+        <p style="margin-top:15px">
+            Don't have an account?
+            <button onclick="showPage('register')">
+                Register
+            </button>
+        </p>
+
+    </div>
+
+</div>
+
+<!-- REGISTER PAGE -->
+
+<div id="register" class="hidden">
+
+    <div class="form-box">
+
+        <h2>Create Student Account</h2>
+
+        <form id="registerForm">
+
+            <input type="text" id="registerName"
+            placeholder="Full Name" required>
+
+            <input type="email" id="registerEmail"
+            placeholder="Email Address" required>
+
+            <input type="password" id="registerPassword"
+            placeholder="Password (minimum 6 characters)"
+            minlength="6" required>
+
+            <button class="btn" type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- REPORT PAGE -->
+
+<div id="report" class="hidden">
+
+    <div class="form-box">
+
+        <h2>Report Lost / Found Item</h2>
+
+        <form id="reportForm">
+
+            <input type="text" id="itemName"
+            placeholder="Item Name" required>
+
+            <select id="itemType" required>
+                <option value="Lost">Lost Item</option>
+                <option value="Found">Found Item</option>
+            </select>
+
+            <select id="itemCategory" required>
+                <option value="">Select Category</option>
+                <option>Electronics</option>
+                <option>Books & Notes</option>
+                <option>Clothing</option>
+                <option>Keys & Cards</option>
+                <option>Bags</option>
+                <option>Accessories</option>
+                <option>Other</option>
+            </select>
+
+            <textarea id="itemDescription"
+            placeholder="Item Description"
+            minlength="10" required></textarea>
+
+            <input type="date" id="itemDate" required>
+
+            <input type="text" id="itemLocation"
+            placeholder="General Location" required>
+
+            <label>Upload Item Image</label>
+
+            <input type="file" id="itemImage"
+            accept="image/png,image/jpeg,image/webp">
+
+            <button class="btn" type="submit">
+                Submit Report
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ADMIN PAGE -->
+
+<div id="admin" class="hidden">
+
+    <div class="form-box">
+
+        <h2>Admin Dashboard</h2>
+
+        <p id="adminMessage">
+            Please log in with an authorized admin account.
+        </p>
+
+        <div id="adminItems"></div>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <h3>🔎 Lost & Found Student Community Portal</h3>
+
+    <p>Helping students find their lost belongings.</p>
+
+    <p>© 2026 Lost & Found Portal</p>
+
+</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    doc,
+    getDoc,
+    setDoc,
+    updateDoc,
+    deleteDoc,
+    query,
+    orderBy,
+    serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+import {
+    getStorage,
+    ref,
+    uploadBytes,
+    getDownloadURL
+}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+
+
+/* FIREBASE CONFIGURATION */
+
+const firebaseConfig = {
+
+    apiKey: "YOUR_API_KEY",
+
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+
+    projectId: "YOUR_PROJECT_ID",
+
+    storageBucket: "YOUR_PROJECT.firebasestorage.app",
+
+    messagingSenderId: "YOUR_SENDER_ID",
+
+    appId: "YOUR_APP_ID"
+
+};
+
+
+/* FIREBASE INITIALIZATION */
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+const storage = getStorage(app);
+
+let currentUser = null;
+let currentProfile = null;
+let items = [];
+
+
+/* PAGE NAVIGATION */
+
+window.showPage = function(page) {
+
+    const pages = [
+        "home",
+        "login",
+        "register",
+        "report",
+        "admin"
+    ];
+
+    pages.forEach(p => {
+        document.getElementById(p).classList.add("hidden");
+    });
+
+    document.getElementById(page).classList.remove("hidden");
+
+    window.scrollTo(0,0);
+
+    if(page === "admin") {
+        loadAdmin();
+    }
+
+};
+
+
+/* AUTHENTICATION */
+
+onAuthStateChanged(auth, async user => {
+
+    currentUser = user;
+
+    currentProfile = null;
+
+    if(user) {
+
+        const userSnap = await getDoc(doc(db,"users",user.uid));
+
+        currentProfile = userSnap.exists() ? userSnap.data() : null;
+
+        document.getElementById("loginBtn").classList.add("hidden");
+
+        document.getElementById("logoutBtn").classList.remove("hidden");
+
+    } else {
+
+        document.getElementById("loginBtn").classList.remove("hidden");
+
+        document.getElementById("logoutBtn").classList.add("hidden");
+
+    }
+
+    loadItems();
+
+});
+
+
+/* REGISTER */
+
+document.getElementById("registerForm")
+.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("registerName").value.trim();
+
+    const email = document.getElementById("registerEmail").value.trim();
+
+    const password = document.getElementById("registerPassword").value;
+
+    try {
+
+        const userCredential =
+        await createUserWithEmailAndPassword(auth,email,password);
+
+        await setDoc(doc(db,"users",userCredential.user.uid),{
+
+            displayName:name,
+
+            email:email,
+
+            role:"user",
+
+            createdAt:serverTimestamp()
+
+        });
+
+        alert("Registration successful!");
+
+        showPage("home");
+
+    }
+
+    catch(error) {
+
+        alert(error.message);
+
+    }
+
+});
+
+
+/* LOGIN */
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value;
+
+    const password = document.getElementById("loginPassword").value;
+
+    try {
+
+        await signInWithEmailAndPassword(auth,email,password);
+
+        alert("Login successful!");
+
+        showPage("home");
+
+    }
+
+    catch(error) {
+
+        alert(error.message);
+
+    }
+
+});
+
+
+/* LOGOUT */
+
+window.logout = async function() {
+
+    await signOut(auth);
+
+    alert("Logged out successfully!");
+
+    showPage("home");
+
+};
+
+
+/* LOAD REPORTS */
+
+async function loadItems() {
+
+    try {
+
+        const q = query(
+            collection(db,"items"),
+            orderBy("createdAt","desc")
+        );
+
+        const snapshot = await getDocs(q);
+
+        items = snapshot.docs.map(d => ({
+            id:d.id,
+            ...d.data()
+        }));
+
+        renderItems(items);
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+    }
+
+}
+
+
+/* DISPLAY ITEMS */
+
+function renderItems(data) {
+
+    const container =
+    document.getElementById("itemContainer");
+
+    container.innerHTML = "";
+
+    const approved = data.filter(
+        item => item.status === "approved"
+    );
+
+    approved.forEach(item => {
+
+        container.innerHTML += `
+
+            <div class="card">
+
+                <img src="${item.imageUrl ||
+                "https://placehold.co/600x350?text=No+Image"}">
+
+                <div class="card-content">
+
+                    <h3>${escapeHTML(item.name)}</h3>
+
+                    <p>Type: ${escapeHTML(item.type)}</p>
+
+                    <p>Category: ${escapeHTML(item.category)}</p>
+
+                    <p>${escapeHTML(item.description)}</p>
+
+                    <p>📍 ${escapeHTML(item.location)}</p>
+
+                    <p>📅 ${escapeHTML(item.date)}</p>
+
+                    <button class="btn"
+                    onclick="claimItem('${item.id}')">
+                    Claim Item
+                    </button>
+
+                    ${currentUser && currentUser.uid === item.ownerId
+                    ? `<button class="btn"
+                    onclick="deleteItem('${item.id}')">
+                    Delete
+                    </button>` : ""}
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+    document.getElementById("totalCount").innerText = approved.length;
+
+    document.getElementById("lostCount").innerText =
+    approved.filter(i => i.type === "Lost").length;
+
+    document.getElementById("foundCount").innerText =
+    approved.filter(i => i.type === "Found").length;
+
+}
+
+
+/* SAFE HTML OUTPUT */
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+
+}
+
+
+/* SEARCH */
+
+window.searchItems = function() {
+
+    const search =
+    document.getElementById("searchInput")
+    .value.toLowerCase();
+
+    const filtered = items.filter(item =>
+
+        item.status === "approved" &&
+
+        (
+            item.name.toLowerCase().includes(search) ||
+
+            item.category.toLowerCase().includes(search) ||
+
+            item.location.toLowerCase().includes(search)
+
+        )
+
+    );
+
+    renderItems(filtered);
+
+};
+
+
+/* LOST AND FOUND FILTER */
+
+window.filterType = function(type) {
+
+    const filtered = items.filter(item =>
+
+        item.type === type &&
+
+        item.status === "approved"
+
+    );
+
+    renderItems(filtered);
+
+    showPage("home");
+
+};
+
+
+/* REPORT ITEM */
+
+document.getElementById("reportForm")
+.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    if(!currentUser) {
+
+        alert("Please login first!");
+
+        showPage("login");
+
+        return;
+
+    }
+
+    const file = document.getElementById("itemImage").files[0];
+
+    if(file && file.size > 5 * 1024 * 1024) {
+
+        alert("Image must be smaller than 5 MB.");
+
+        return;
+
+    }
+
+    if(file && !["image/jpeg","image/png","image/webp"].includes(file.type)) {
+
+        alert("Only JPG, PNG and WEBP images are allowed.");
+
+        return;
+
+    }
+
+    try {
+
+        let imageUrl = "";
+        let imagePath = "";
+
+        if(file) {
+
+            imagePath = `item-images/${currentUser.uid}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
+
+            const imageRef = ref(storage,imagePath);
+
+            await uploadBytes(imageRef,file,{
+                contentType:file.type
+            });
+
+            imageUrl = await getDownloadURL(imageRef);
+
+        }
+
+        await addDoc(collection(db,"items"),{
+
+            name:document.getElementById("itemName").value.trim(),
+
+            type:document.getElementById("itemType").value,
+
+            category:document.getElementById("itemCategory").value,
+
+            description:document.getElementById("itemDescription").value.trim(),
+
+            date:document.getElementById("itemDate").value,
+
+            location:document.getElementById("itemLocation").value.trim(),
+
+            imageUrl:imageUrl,
+
+            imagePath:imagePath,
+
+            ownerId:currentUser.uid,
+
+            ownerName:currentProfile?.displayName || "Student",
+
+            status:"pending",
+
+            createdAt:serverTimestamp()
+
+        });
+
+        alert("Report submitted successfully! Waiting for admin approval.");
+
+        document.getElementById("reportForm").reset();
+
+        showPage("home");
+
+        loadItems();
+
+    }
+
+    catch(error) {
+
+        alert(error.message);
+
+    }
+
+});
+
+
+/* CLAIM ITEM */
+
+window.claimItem = async function(id) {
+
+    if(!currentUser) {
+
+        alert("Please login first!");
+
+        showPage("login");
+
+        return;
+
+    }
+
+    const verification = prompt(
+        "Describe a detail to verify your ownership:"
+    );
+
+    if(!verification || verification.trim().length < 8) {
+
+        alert("Please enter a valid verification description.");
+
+        return;
+
+    }
+
+    try {
+
+        await addDoc(collection(db,"claims"),{
+
+            itemId:id,
+
+            claimantId:currentUser.uid,
+
+            claimantName:currentProfile?.displayName || "Student",
+
+            verification:verification.trim(),
+
+            status:"pending",
+
+            createdAt:serverTimestamp()
+
+        });
+
+        alert("Claim request submitted successfully!");
+
+    }
+
+    catch(error) {
+
+        alert(error.message);
+
+    }
+
+};
+
+
+/* DELETE OWN REPORT */
+
+window.deleteItem = async function(id) {
+
+    if(!confirm("Are you sure you want to delete this report?")) return;
+
+    try {
+
+        const itemRef = doc(db,"items",id);
+
+        const snap = await getDoc(itemRef);
+
+        if(!snap.exists() || snap.data().ownerId !== currentUser.uid) {
+
+            throw new Error("You can only delete your own reports.");
+
+        }
+
+        await deleteDoc(itemRef);
+
+        alert("Report deleted successfully!");
+
+        loadItems();
+
+    }
+
+    catch(error) {
+
+        alert(error.message);
+
+    }
+
+};
+
+
+/* ADMIN DASHBOARD */
+
+async function loadAdmin() {
+
+    const container = document.getElementById("adminItems");
+
+    if(!currentUser || currentProfile?.role !== "admin") {
+
+        document.getElementById("adminMessage").innerText =
+        "Access denied. Only authorized administrators can access this dashboard.";
+
+        container.innerHTML = "";
+
+        return;
+
+    }
+
+    document.getElementById("adminMessage").innerText =
+    "Welcome, Administrator!";
+
+    const snapshot = await getDocs(collection(db,"items"));
+
+    container.innerHTML = "";
+
+    snapshot.forEach(documentSnapshot => {
+
+        const item = documentSnapshot.data();
+
+        const id = documentSnapshot.id;
+
+        container.innerHTML += `
+
+            <div style="padding:15px;border-bottom:1px solid #ddd">
+
+                <h3>${escapeHTML(item.name)}</h3>
+
+                <p>${escapeHTML(item.type)}</p>
+
+                <p>Status: ${escapeHTML(item.status)}</p>
+
+                <button class="btn"
+                onclick="updateStatus('${id}','approved')">
+                Approve
+                </button>
+
+                <button class="btn"
+                onclick="updateStatus('${id}','rejected')">
+                Reject
+                </button>
+
+                <button class="btn"
+                onclick="updateStatus('${id}','resolved')">
+                Returned
+                </button>
+
+                <button class="btn"
+                onclick="adminDelete('${id}')">
+                Delete
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* ADMIN UPDATE */
+
+window.updateStatus = async function(id,status) {
+
+    if(currentProfile?.role !== "admin") return;
+
+    try {
+
+        await updateDoc(doc(db,"items",id),{
+
+            status:status,
+
+            reviewedAt:serverTimestamp(),
+
+            reviewedBy:currentUser.uid
+
+        });
+
+        alert("Status updated successfully!");
+
+        loadAdmin();
+
+        loadItems();
+
+    }
+
+    catch(error) {
+
+        alert(error.message);
+
+    }
+
+};
+
+
+/* ADMIN DELETE */
+
+window.adminDelete = async function(id) {
+
+    if(currentProfile?.role !== "admin") return;
+
+    if(!confirm("Delete this report permanently?")) return;
+
+    try {
+
+        await deleteDoc(doc(db,"items",id));
+
+        alert("Report deleted!");
+
+        loadAdmin();
+
+        loadItems();
+
+    }
+
+    catch(error) {
+
+        alert(error.message);
+
+    }
+
+};
+
+</script>
+
+</body>
+</html>
