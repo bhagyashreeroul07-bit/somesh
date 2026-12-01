@@ -1,0 +1,1654 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost & Found | Student Community Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f5fb;
+    color: #25253a;
+}
+
+header {
+    background: linear-gradient(120deg, #512da8, #7e57c2);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 9px 12px;
+    font-size: 14px;
+    border-radius: 7px;
+}
+
+nav button:hover {
+    background: rgba(255,255,255,.2);
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 30px auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.hero {
+    background: linear-gradient(120deg, #ede7f6, #e3f2fd);
+    padding: 45px 25px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: #512da8;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.stat-card h2 {
+    color: #673ab7;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: #666;
+}
+
+.section-title {
+    margin: 25px 0 15px;
+    color: #512da8;
+}
+
+.form-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 650px;
+    margin: auto;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0 16px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    outline-color: #673ab7;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.btn {
+    background: #673ab7;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 4px;
+}
+
+.btn:hover {
+    background: #4527a0;
+}
+
+.btn.secondary {
+    background: #607d8b;
+}
+
+.btn.danger {
+    background: #e53935;
+}
+
+.btn.success {
+    background: #2e7d32;
+}
+
+.btn.warning {
+    background: #ef8f00;
+}
+
+.btn.small {
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    background: #eee;
+}
+
+.card-content {
+    padding: 16px;
+}
+
+.card-content h3 {
+    color: #512da8;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    font-size: 14px;
+    margin: 7px 0;
+    color: #555;
+    overflow-wrap: anywhere;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    background: #ede7f6;
+    color: #512da8;
+    margin: 4px 0;
+}
+
+.badge.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.badge.approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge.rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.badge.resolved {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.search-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.search-row input, .search-row select {
+    flex: 1;
+    min-width: 150px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin: 15px 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+th {
+    background: #ede7f6;
+    color: #4527a0;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.empty {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    color: #777;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 7px;
+    margin: 12px 0;
+    display: none;
+}
+
+.message.error {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.message.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+footer {
+    text-align: center;
+    background: #30205b;
+    color: white;
+    padding: 22px;
+    margin-top: 50px;
+}
+
+.admin-heading {
+    background: #ede7f6;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.admin-heading h2 {
+    color: #512da8;
+    margin-bottom: 8px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🔎 Lost & Found</div>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('lost')">Lost Items</button>
+        <button onclick="showPage('found')">Found Items</button>
+        <button onclick="showPage('report')">Report Item</button>
+        <button onclick="showPage('myreports')">My Reports</button>
+        <button onclick="showPage('login')" id="loginNav">Login</button>
+        <button onclick="showPage('register')" id="registerNav">Register</button>
+        <button onclick="showPage('admin')" id="adminNav" class="hidden">Admin</button>
+        <button onclick="logout()" id="logoutNav" class="hidden">Logout</button>
+    </nav>
+</header>
+
+<main class="container">
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+
+    <div class="hero">
+        <h1>Lost Something? Find It Here!</h1>
+        <p>
+            A student community platform to report lost belongings,
+            share found items and reconnect people with their belongings.
+        </p>
+        <br>
+        <button class="btn" onclick="showPage('report')">Report an Item</button>
+        <button class="btn secondary" onclick="showPage('lost')">Explore Items</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h2 id="totalReports">0</h2>
+            <p>Total Reports</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="lostCount">0</h2>
+            <p>Lost Items</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="foundCount">0</h2>
+            <p>Found Items</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="resolvedCount">0</h2>
+            <p>Resolved Items</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">Recently Approved Reports</h2>
+    <div id="recentItems" class="cards"></div>
+
+</section>
+
+<!-- LOST ITEMS PAGE -->
+<section id="lost" class="page">
+
+    <h2 class="section-title">Lost Items</h2>
+
+    <div class="search-row">
+        <input type="text" id="lostSearch"
+        placeholder="Search lost items..." oninput="renderItems('lost')">
+
+        <select id="lostCategory" onchange="renderItems('lost')">
+            <option value="">All Categories</option>
+            <option>Electronics</option>
+            <option>Books</option>
+            <option>Documents</option>
+            <option>Accessories</option>
+            <option>Clothing</option>
+            <option>Others</option>
+        </select>
+    </div>
+
+    <div id="lostItems" class="cards"></div>
+
+</section>
+
+<!-- FOUND ITEMS PAGE -->
+<section id="found" class="page">
+
+    <h2 class="section-title">Found Items</h2>
+
+    <div class="search-row">
+        <input type="text" id="foundSearch"
+        placeholder="Search found items..." oninput="renderItems('found')">
+
+        <select id="foundCategory" onchange="renderItems('found')">
+            <option value="">All Categories</option>
+            <option>Electronics</option>
+            <option>Books</option>
+            <option>Documents</option>
+            <option>Accessories</option>
+            <option>Clothing</option>
+            <option>Others</option>
+        </select>
+    </div>
+
+    <div id="foundItems" class="cards"></div>
+
+</section>
+
+<!-- REPORT PAGE -->
+<section id="report" class="page">
+
+    <h2 class="section-title">Report a Lost or Found Item</h2>
+
+    <div class="form-box">
+
+        <div id="reportMessage" class="message"></div>
+
+        <form id="reportForm">
+
+            <label>Report Type</label>
+            <select id="itemType" required>
+                <option value="">Select Type</option>
+                <option value="Lost">Lost Item</option>
+                <option value="Found">Found Item</option>
+            </select>
+
+            <label>Item Name</label>
+            <input type="text" id="itemName"
+            placeholder="Example: Black Wallet" required>
+
+            <label>Category</label>
+            <select id="itemCategory" required>
+                <option value="">Select Category</option>
+                <option>Electronics</option>
+                <option>Books</option>
+                <option>Documents</option>
+                <option>Accessories</option>
+                <option>Clothing</option>
+                <option>Others</option>
+            </select>
+
+            <label>Description</label>
+            <textarea id="itemDescription"
+            placeholder="Describe the item..." required></textarea>
+
+            <label>Location</label>
+            <input type="text" id="itemLocation"
+            placeholder="Where was it lost or found?" required>
+
+            <label>Date</label>
+            <input type="date" id="itemDate" required>
+
+            <label>Upload Item Image (Optional)</label>
+            <input type="file" id="itemImage"
+            accept="image/*">
+
+            <button type="submit" class="btn">Submit Report</button>
+
+        </form>
+    </div>
+</section>
+
+<!-- MY REPORTS PAGE -->
+<section id="myreports" class="page">
+
+    <h2 class="section-title">My Reports</h2>
+    <p>View your reports and delete reports you no longer need.</p>
+    <br>
+
+    <div id="myReportsList" class="cards"></div>
+
+    <h2 class="section-title">My Claim Requests</h2>
+    <div id="myClaimsList"></div>
+
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="login" class="page">
+
+    <h2 class="section-title">Login to Your Account</h2>
+
+    <div class="form-box">
+
+        <div id="loginMessage" class="message"></div>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input type="email" id="loginEmail"
+            placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword"
+            placeholder="Enter your password" required>
+
+            <button type="submit" class="btn">Login</button>
+
+        </form>
+
+        <p>Don't have an account?
+            <a href="#" onclick="showPage('register')">Register here</a>
+        </p>
+
+        <br>
+        <p><b>Demo Admin Login</b></p>
+        <p>Email: admin@campus.local</p>
+        <p>Password: Admin@123</p>
+
+    </div>
+</section>
+
+<!-- REGISTER PAGE -->
+<section id="register" class="page">
+
+    <h2 class="section-title">Create Student Account</h2>
+
+    <div class="form-box">
+
+        <div id="registerMessage" class="message"></div>
+
+        <form id="registerForm">
+
+            <label>Full Name</label>
+            <input type="text" id="registerName"
+            placeholder="Enter your name" required>
+
+            <label>Email</label>
+            <input type="email" id="registerEmail"
+            placeholder="Enter your email" required>
+
+            <label>College / University</label>
+            <input type="text" id="registerCollege"
+            placeholder="Enter institution name" required>
+
+            <label>Password</label>
+            <input type="password" id="registerPassword"
+            placeholder="Minimum 6 characters" minlength="6" required>
+
+            <button type="submit" class="btn">Create Account</button>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- ADMIN PAGE -->
+<section id="admin" class="page">
+
+    <div class="admin-heading">
+        <h2>🛡️ Admin Dashboard</h2>
+        <p>Manage student reports, approve items and monitor claim requests.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2 id="adminTotalReports">0</h2>
+            <p>Total Reports</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="adminPending">0</h2>
+            <p>Pending Reports</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="adminApproved">0</h2>
+            <p>Approved Reports</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="adminUsers">0</h2>
+            <p>Registered Users</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="adminClaims">0</h2>
+            <p>Total Claims</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="adminResolved">0</h2>
+            <p>Resolved Items</p>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Manage Reports</h2>
+
+    <div class="search-row">
+
+        <input type="text" id="adminSearch"
+        placeholder="Search reports..." oninput="renderAdmin()">
+
+        <select id="adminStatus" onchange="renderAdmin()">
+            <option value="">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Resolved">Resolved</option>
+        </select>
+
+        <select id="adminType" onchange="renderAdmin()">
+            <option value="">All Types</option>
+            <option value="Lost">Lost</option>
+            <option value="Found">Found</option>
+        </select>
+
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Type</th>
+                    <th>Owner</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="adminReportsTable"></tbody>
+        </table>
+    </div>
+
+    <h2 class="section-title">Manage Claim Requests</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Claimed By</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="adminClaimsTable"></tbody>
+        </table>
+    </div>
+
+    <h2 class="section-title">Registered Students</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Institution</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+
+            <tbody id="adminUsersTable"></tbody>
+        </table>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>Lost & Found – Student Community Portal</p>
+    <p>Connecting Students With Their Lost Belongings ❤️</p>
+    <p>© 2026 Student Community Project</p>
+</footer>
+
+<script>
+
+/* =====================================
+   1. DATABASE USING LOCAL STORAGE
+===================================== */
+
+const DB = {
+    get(key) {
+        return JSON.parse(localStorage.getItem(key) || "[]");
+    },
+
+    save(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+    }
+};
+
+let users = DB.get("lf_users");
+let reports = DB.get("lf_reports");
+let claims = DB.get("lf_claims");
+let currentUser = JSON.parse(sessionStorage.getItem("lf_currentUser") || "null");
+
+
+/* =====================================
+   2. CREATE DEFAULT ADMIN ACCOUNT
+===================================== */
+
+if (!users.some(u => u.email === "admin@campus.local")) {
+
+    users.push({
+        id: "admin-1",
+        name: "System Administrator",
+        email: "admin@campus.local",
+        college: "Student Community Portal",
+        password: "Admin@123",
+        role: "admin"
+    });
+
+    DB.save("lf_users", users);
+}
+
+
+/* =====================================
+   3. PAGE NAVIGATION
+===================================== */
+
+function showPage(pageId) {
+
+    if (pageId === "admin" && (!currentUser || currentUser.role !== "admin")) {
+        alert("Only administrators can access this page.");
+        showPage("login");
+        return;
+    }
+
+    if (["report", "myreports"].includes(pageId) && !currentUser) {
+        alert("Please login first.");
+        showPage("login");
+        return;
+    }
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    if (pageId === "home") renderHome();
+    if (pageId === "lost") renderItems("lost");
+    if (pageId === "found") renderItems("found");
+    if (pageId === "myreports") renderMyReports();
+    if (pageId === "admin") renderAdmin();
+}
+
+
+/* =====================================
+   4. UPDATE NAVIGATION
+===================================== */
+
+function updateNavigation() {
+
+    const loggedIn = !!currentUser;
+    const isAdmin = loggedIn && currentUser.role === "admin";
+
+    document.getElementById("loginNav").classList.toggle("hidden", loggedIn);
+    document.getElementById("registerNav").classList.toggle("hidden", loggedIn);
+    document.getElementById("logoutNav").classList.toggle("hidden", !loggedIn);
+    document.getElementById("adminNav").classList.toggle("hidden", !isAdmin);
+}
+
+
+/* =====================================
+   5. REGISTER STUDENT
+===================================== */
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("registerName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+    const college = document.getElementById("registerCollege").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    users = DB.get("lf_users");
+
+    if (users.some(u => u.email === email)) {
+        showMessage("registerMessage", "This email is already registered.", "error");
+        return;
+    }
+
+    users.push({
+        id: crypto.randomUUID(),
+        name,
+        email,
+        college,
+        password,
+        role: "student"
+    });
+
+    DB.save("lf_users", users);
+
+    showMessage("registerMessage", "Account created successfully! Please login.", "success");
+
+    this.reset();
+
+});
+
+
+/* =====================================
+   6. LOGIN STUDENT / ADMIN
+===================================== */
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    users = DB.get("lf_users");
+
+    const user = users.find(u =>
+        u.email === email && u.password === password
+    );
+
+    if (!user) {
+        showMessage("loginMessage", "Invalid email or password.", "error");
+        return;
+    }
+
+    currentUser = {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        college: user.college,
+        role: user.role
+    };
+
+    sessionStorage.setItem("lf_currentUser", JSON.stringify(currentUser));
+
+    updateNavigation();
+
+    alert("Welcome, " + currentUser.name + "!");
+
+    this.reset();
+
+    if (currentUser.role === "admin") {
+        showPage("admin");
+    } else {
+        showPage("home");
+    }
+
+});
+
+
+/* =====================================
+   7. LOGOUT
+===================================== */
+
+function logout() {
+
+    if (!confirm("Are you sure you want to logout?")) return;
+
+    currentUser = null;
+    sessionStorage.removeItem("lf_currentUser");
+
+    updateNavigation();
+    showPage("home");
+
+    alert("You have logged out successfully.");
+}
+
+
+/* =====================================
+   8. SHOW MESSAGE
+===================================== */
+
+function showMessage(id, text, type) {
+
+    const box = document.getElementById(id);
+
+    box.textContent = text;
+    box.className = "message " + type;
+    box.style.display = "block";
+
+}
+
+
+/* =====================================
+   9. SUBMIT LOST / FOUND REPORT
+===================================== */
+
+document.getElementById("reportForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    if (!currentUser) {
+        alert("Please login first.");
+        return;
+    }
+
+    const imageFile = document.getElementById("itemImage").files[0];
+
+    let imageData = "";
+
+    if (imageFile) {
+
+        if (!imageFile.type.startsWith("image/")) {
+            showMessage("reportMessage", "Please select a valid image.", "error");
+            return;
+        }
+
+        if (imageFile.size > 1024 * 1024) {
+            showMessage("reportMessage", "Please select an image smaller than 1 MB.", "error");
+            return;
+        }
+
+        imageData = await new Promise((resolve, reject) => {
+
+            const reader = new FileReader();
+
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(new Error("Image could not be read."));
+
+            reader.readAsDataURL(imageFile);
+
+        }).catch(() => null);
+
+        if (imageFile && !imageData) {
+            showMessage("reportMessage", "Could not upload image.", "error");
+            return;
+        }
+    }
+
+    reports = DB.get("lf_reports");
+
+    const report = {
+
+        id: crypto.randomUUID(),
+
+        userId: currentUser.id,
+        userName: currentUser.name,
+        userEmail: currentUser.email,
+
+        type: document.getElementById("itemType").value,
+        name: document.getElementById("itemName").value.trim(),
+        category: document.getElementById("itemCategory").value,
+        description: document.getElementById("itemDescription").value.trim(),
+        location: document.getElementById("itemLocation").value.trim(),
+        date: document.getElementById("itemDate").value,
+
+        image: imageData,
+
+        status: "Pending",
+        createdAt: new Date().toISOString()
+
+    };
+
+    reports.push(report);
+
+    try {
+        DB.save("lf_reports", reports);
+    } catch (error) {
+        reports.pop();
+        showMessage("reportMessage", "Storage limit reached. Try a smaller image.", "error");
+        return;
+    }
+
+    this.reset();
+
+    showMessage("reportMessage", "Report submitted successfully! Waiting for admin approval.", "success");
+
+    renderHome();
+
+});
+
+
+/* =====================================
+   10. CREATE REPORT CARD
+===================================== */
+
+function createCard(item, showClaim = true) {
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const image = document.createElement("img");
+
+    image.src = item.image ||
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect width="100%" height="100%" fill="#ede7f6"/><text x="50%" y="50%" font-size="20" text-anchor="middle" fill="#673ab7">No Image Available</text></svg>');
+
+    image.alt = "Item image";
+
+    const content = document.createElement("div");
+    content.className = "card-content";
+
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const type = document.createElement("span");
+    type.className = "badge";
+    type.textContent = item.type;
+
+    const category = document.createElement("span");
+    category.className = "badge";
+    category.textContent = item.category;
+
+    const description = document.createElement("p");
+    description.textContent = item.description;
+
+    const location = document.createElement("p");
+    location.textContent = "📍 " + item.location;
+
+    const date = document.createElement("p");
+    date.textContent = "📅 " + item.date;
+
+    const status = document.createElement("p");
+    status.innerHTML = '<span class="badge approved">Approved</span>';
+
+    content.append(title, type, category, description, location, date, status);
+
+    if (showClaim && currentUser && currentUser.role === "student" &&
+        item.userId !== currentUser.id && item.status !== "Resolved") {
+
+        const claimButton = document.createElement("button");
+        claimButton.className = "btn";
+        claimButton.textContent = "Submit Claim";
+        claimButton.onclick = () => submitClaim(item.id);
+
+        content.appendChild(claimButton);
+    }
+
+    card.append(image, content);
+
+    return card;
+}
+
+
+/* =====================================
+   11. HOME PAGE DATA
+===================================== */
+
+function renderHome() {
+
+    reports = DB.get("lf_reports");
+
+    const approved = reports.filter(r => r.status === "Approved" || r.status === "Resolved");
+
+    document.getElementById("totalReports").textContent = approved.length;
+
+    document.getElementById("lostCount").textContent =
+        approved.filter(r => r.type === "Lost").length;
+
+    document.getElementById("foundCount").textContent =
+        approved.filter(r => r.type === "Found").length;
+
+    document.getElementById("resolvedCount").textContent =
+        reports.filter(r => r.status === "Resolved").length;
+
+    const recent = document.getElementById("recentItems");
+
+    recent.replaceChildren();
+
+    approved.slice().reverse().slice(0, 6).forEach(item => {
+        recent.appendChild(createCard(item));
+    });
+
+    if (recent.children.length === 0) {
+        recent.innerHTML = '<div class="empty">No approved reports yet.</div>';
+    }
+
+}
+
+
+/* =====================================
+   12. LOST AND FOUND ITEMS
+===================================== */
+
+function renderItems(type) {
+
+    reports = DB.get("lf_reports");
+
+    const container = document.getElementById(type + "Items");
+
+    const search = document.getElementById(type + "Search").value.toLowerCase();
+
+    const category = document.getElementById(type + "Category").value;
+
+    container.replaceChildren();
+
+    const filtered = reports.filter(item =>
+
+        item.type.toLowerCase() === type &&
+        (item.status === "Approved" || item.status === "Resolved") &&
+        (item.name.toLowerCase().includes(search) ||
+         item.description.toLowerCase().includes(search) ||
+         item.location.toLowerCase().includes(search)) &&
+        (!category || item.category === category)
+
+    );
+
+    filtered.reverse().forEach(item => {
+        container.appendChild(createCard(item));
+    });
+
+    if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty">No matching items found.</div>';
+    }
+
+}
+
+
+/* =====================================
+   13. SUBMIT CLAIM REQUEST
+===================================== */
+
+function submitClaim(reportId) {
+
+    if (!currentUser) {
+        alert("Please login first.");
+        showPage("login");
+        return;
+    }
+
+    const report = DB.get("lf_reports").find(r => r.id === reportId);
+
+    if (!report) {
+        alert("Report not found.");
+        return;
+    }
+
+    if (report.userId === currentUser.id) {
+        alert("You cannot claim your own report.");
+        return;
+    }
+
+    claims = DB.get("lf_claims");
+
+    if (claims.some(c =>
+        c.reportId === reportId &&
+        c.userId === currentUser.id
+    )) {
+        alert("You have already submitted a claim for this item.");
+        return;
+    }
+
+    const message = prompt("Enter details to help verify your claim:");
+
+    if (message === null || !message.trim()) {
+        return;
+    }
+
+    claims.push({
+
+        id: crypto.randomUUID(),
+        reportId,
+        itemName: report.name,
+
+        userId: currentUser.id,
+        userName: currentUser.name,
+        userEmail: currentUser.email,
+
+        message: message.trim(),
+        status: "Pending",
+        createdAt: new Date().toISOString()
+
+    });
+
+    DB.save("lf_claims", claims);
+
+    alert("Claim submitted successfully! Wait for admin review.");
+
+}
+
+
+/* =====================================
+   14. MY REPORTS
+===================================== */
+
+function renderMyReports() {
+
+    reports = DB.get("lf_reports");
+    claims = DB.get("lf_claims");
+
+    const container = document.getElementById("myReportsList");
+
+    container.replaceChildren();
+
+    const mine = reports.filter(r => r.userId === currentUser.id);
+
+    mine.slice().reverse().forEach(item => {
+
+        const card = createCard(item, false);
+        const content = card.querySelector(".card-content");
+
+        const status = document.createElement("p");
+        status.textContent = "Report Status: " + item.status;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "btn danger";
+        deleteButton.textContent = "Delete Report";
+        deleteButton.onclick = () => deleteMyReport(item.id);
+
+        content.append(status, deleteButton);
+
+        container.appendChild(card);
+
+    });
+
+    if (mine.length === 0) {
+        container.innerHTML = '<div class="empty">You have not submitted any reports.</div>';
+    }
+
+    const claimContainer = document.getElementById("myClaimsList");
+
+    claimContainer.replaceChildren();
+
+    const myClaims = claims.filter(c => c.userId === currentUser.id);
+
+    myClaims.forEach(c => {
+
+        const row = document.createElement("div");
+        row.className = "stat-card";
+
+        const title = document.createElement("h3");
+        title.textContent = c.itemName;
+
+        const status = document.createElement("p");
+        status.textContent = "Claim Status: " + c.status;
+
+        const message = document.createElement("p");
+        message.textContent = c.message;
+
+        row.append(title, status, message);
+        claimContainer.appendChild(row);
+
+    });
+
+    if (myClaims.length === 0) {
+        claimContainer.innerHTML = '<div class="empty">You have not submitted any claims.</div>';
+    }
+
+}
+
+
+/* =====================================
+   15. DELETE OWN REPORT
+===================================== */
+
+function deleteMyReport(id) {
+
+    if (!confirm("Are you sure you want to delete this report?")) return;
+
+    reports = DB.get("lf_reports");
+
+    const report = reports.find(r => r.id === id);
+
+    if (!report || report.userId !== currentUser.id) {
+        alert("You cannot delete this report.");
+        return;
+    }
+
+    reports = reports.filter(r => r.id !== id);
+
+    claims = DB.get("lf_claims").filter(c => c.reportId !== id);
+
+    DB.save("lf_reports", reports);
+    DB.save("lf_claims", claims);
+
+    renderMyReports();
+    renderHome();
+
+}
+
+
+/* =====================================
+   16. ADMIN DASHBOARD
+===================================== */
+
+function renderAdmin() {
+
+    if (!currentUser || currentUser.role !== "admin") {
+        alert("Admin access required.");
+        showPage("home");
+        return;
+    }
+
+    reports = DB.get("lf_reports");
+    users = DB.get("lf_users");
+    claims = DB.get("lf_claims");
+
+    document.getElementById("adminTotalReports").textContent = reports.length;
+
+    document.getElementById("adminPending").textContent =
+        reports.filter(r => r.status === "Pending").length;
+
+    document.getElementById("adminApproved").textContent =
+        reports.filter(r => r.status === "Approved").length;
+
+    document.getElementById("adminUsers").textContent =
+        users.filter(u => u.role === "student").length;
+
+    document.getElementById("adminClaims").textContent = claims.length;
+
+    document.getElementById("adminResolved").textContent =
+        reports.filter(r => r.status === "Resolved").length;
+
+    renderAdminReports();
+    renderAdminClaims();
+    renderAdminUsers();
+
+}
+
+
+/* =====================================
+   17. ADMIN REPORT MANAGEMENT
+===================================== */
+
+function renderAdminReports() {
+
+    const tbody = document.getElementById("adminReportsTable");
+
+    tbody.replaceChildren();
+
+    const search = document.getElementById("adminSearch").value.toLowerCase();
+    const status = document.getElementById("adminStatus").value;
+    const type = document.getElementById("adminType").value;
+
+    const filtered = reports.filter(r =>
+
+        (r.name.toLowerCase().includes(search) ||
+         r.userName.toLowerCase().includes(search) ||
+         r.location.toLowerCase().includes(search)) &&
+
+        (!status || r.status === status) &&
+        (!type || r.type === type)
+
+    );
+
+    filtered.slice().reverse().forEach(r => {
+
+        const tr = document.createElement("tr");
+
+        const values = [
+            r.name,
+            r.type,
+            r.userName,
+            r.location,
+            r.status
+        ];
+
+        values.forEach((value, index) => {
+
+            const td = document.createElement("td");
+
+            td.textContent = value;
+
+            if (index === 4) {
+                const badge = document.createElement("span");
+                badge.className = "badge " + r.status.toLowerCase();
+                badge.textContent = r.status;
+                td.replaceChildren(badge);
+            }
+
+            tr.appendChild(td);
+
+        });
+
+        const actions = document.createElement("td");
+
+        if (r.status === "Pending" || r.status === "Rejected") {
+
+            const approve = document.createElement("button");
+            approve.className = "btn success small";
+            approve.textContent = "Approve";
+            approve.onclick = () => updateReportStatus(r.id, "Approved");
+
+            actions.appendChild(approve);
+
+        }
+
+        if (r.status !== "Rejected") {
+
+            const reject = document.createElement("button");
+            reject.className = "btn warning small";
+            reject.textContent = "Reject";
+            reject.onclick = () => updateReportStatus(r.id, "Rejected");
+
+            actions.appendChild(reject);
+
+        }
+
+        if (r.status === "Approved") {
+
+            const resolve = document.createElement("button");
+            resolve.className = "btn secondary small";
+            resolve.textContent = "Resolve";
+            resolve.onclick = () => updateReportStatus(r.id, "Resolved");
+
+            actions.appendChild(resolve);
+
+        }
+
+        const remove = document.createElement("button");
+        remove.className = "btn danger small";
+        remove.textContent = "Delete";
+        remove.onclick = () => adminDeleteReport(r.id);
+
+        actions.appendChild(remove);
+
+        tr.appendChild(actions);
+        tbody.appendChild(tr);
+
+    });
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6">No reports found.</td></tr>';
+    }
+
+}
+
+
+/* =====================================
+   18. ADMIN APPROVE / REJECT / RESOLVE
+===================================== */
+
+function updateReportStatus(id, status) {
+
+    if (!currentUser || currentUser.role !== "admin") return;
+
+    reports = DB.get("lf_reports");
+
+    const report = reports.find(r => r.id === id);
+
+    if (!report) return;
+
+    report.status = status;
+
+    DB.save("lf_reports", reports);
+
+    renderAdmin();
+    renderHome();
+
+    alert("Report status updated to " + status + ".");
+
+}
+
+
+/* =====================================
+   19. ADMIN DELETE REPORT
+===================================== */
+
+function adminDeleteReport(id) {
+
+    if (!currentUser || currentUser.role !== "admin") return;
+
+    if (!confirm("Permanently delete this report and its claims?")) return;
+
+    reports = DB.get("lf_reports").filter(r => r.id !== id);
+
+    claims = DB.get("lf_claims").filter(c => c.reportId !== id);
+
+    DB.save("lf_reports", reports);
+    DB.save("lf_claims", claims);
+
+    renderAdmin();
+    renderHome();
+
+    alert("Report deleted successfully.");
+
+}
+
+
+/* =====================================
+   20. ADMIN CLAIM MANAGEMENT
+===================================== */
+
+function renderAdminClaims() {
+
+    const tbody = document.getElementById("adminClaimsTable");
+
+    tbody.replaceChildren();
+
+    claims = DB.get("lf_claims");
+
+    claims.slice().reverse().forEach(c => {
+
+        const tr = document.createElement("tr");
+
+        [c.itemName, c.userName, c.message, c.status].forEach(value => {
+
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.appendChild(td);
+
+        });
+
+        const action = document.createElement("td");
+
+        if (c.status === "Pending") {
+
+            const approve = document.createElement("button");
+            approve.className = "btn success small";
+            approve.textContent = "Approve";
+            approve.onclick = () => updateClaimStatus(c.id, "Approved");
+
+            const reject = document.createElement("button");
+            reject.className = "btn danger small";
+            reject.textContent = "Reject";
+            reject.onclick = () => updateClaimStatus(c.id, "Rejected");
+
+            action.append(approve, reject);
+
+        } else {
+
+            const status = document.createElement("span");
+            status.className = "badge " + c.status.toLowerCase();
+            status.textContent = c.status;
+
+            action.appendChild(status);
+
+        }
+
+        tr.appendChild(action);
+        tbody.appendChild(tr);
+
+    });
+
+    if (claims.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5">No claim requests yet.</td></tr>';
+    }
+
+}
+
+
+/* =====================================
+   21. UPDATE CLAIM STATUS
+===================================== */
+
+function updateClaimStatus(id, status) {
+
+    if (!currentUser || currentUser.role !== "admin") return;
+
+    claims = DB.get("lf_claims");
+
+    const claim = claims.find(c => c.id === id);
+
+    if (!claim) return;
+
+    claim.status = status;
+
+    DB.save("lf_claims", claims);
+
+    renderAdmin();
+
+    alert("Claim status updated to " + status + ".");
+
+}
+
+
+/* =====================================
+   22. ADMIN VIEW REGISTERED USERS
+===================================== */
+
+function renderAdminUsers() {
+
+    const tbody = document.getElementById("adminUsersTable");
+
+    tbody.replaceChildren();
+
+    users = DB.get("lf_users");
+
+    users.forEach(u => {
+
+        const tr = document.createElement("tr");
+
+        [u.name, u.email, u.college, u.role].forEach(value => {
+
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.appendChild(td);
+
+        });
+
+        tbody.appendChild(tr);
+
+    });
+
+}
+
+
+/* =====================================
+   23. INITIALIZE APPLICATION
+===================================== */
+
+updateNavigation();
+renderHome();
+
+</script>
+
+</body>
+</html>
+```
