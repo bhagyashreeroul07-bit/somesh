@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lost & Found | Student Community Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="#" class="logo" onclick="showPage('home')">
+            <span class="logo-icon">🔎</span>
+            Lost<span>&</span>Found
+        </a>
+
+        <nav id="navigation">
+
+            <a href="#" onclick="showPage('home')">Home</a>
+
+            <a href="#" onclick="showPage('lost')">Lost Items</a>
+
+            <a href="#" onclick="showPage('found')">Found Items</a>
+
+            <a href="#" onclick="showPage('report')">Report Item</a>
+
+            <a href="#" onclick="showPage('myreports')"
+                id="myReportsLink" class="hidden">My Reports</a>
+
+            <a href="#" onclick="showPage('claims')"
+                id="claimsLink" class="hidden">My Claims</a>
+
+            <a href="#" onclick="showPage('admin')"
+                id="adminLink" class="hidden">Admin</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <button id="loginButton" class="btn-outline"
+                onclick="showPage('login')">
+                Login
+            </button>
+
+            <button id="registerButton" class="btn-primary"
+                onclick="showPage('register')">
+                Register
+            </button>
+
+            <button id="logoutButton" class="btn-outline hidden"
+                onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+        <button class="menu-button" onclick="toggleMenu()">
+            ☰
+        </button>
+
+    </header>
+
+
+    <!-- MESSAGE -->
+
+    <div id="messageBox" class="message hidden"></div>
+
+
+    <!-- HOME PAGE -->
+
+    <main id="home" class="page active">
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="tag">STUDENT COMMUNITY PORTAL</span>
+
+                <h1>
+                    Lost Something?<br>
+                    <span>Let's Find It Together.</span>
+                </h1>
+
+                <p>
+                    A smart and simple platform where students can
+                    report lost items, find missing belongings and
+                    reconnect with their valuable possessions.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <button class="btn-primary"
+                        onclick="showPage('lost')">
+                        Find Lost Items
+                    </button>
+
+                    <button class="btn-white"
+                        onclick="showPage('report')">
+                        Report an Item
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+
+                <div class="hero-card">
+                    <div class="hero-emoji">🎒</div>
+                    <h3>Lost Something?</h3>
+                    <p>We can help you find it.</p>
+                </div>
+
+                <div class="floating-icon icon-one">🔑</div>
+                <div class="floating-icon icon-two">📱</div>
+                <div class="floating-icon icon-three">📚</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+
+        <section class="search-section">
+
+            <h2>Find Your Missing Item</h2>
+
+            <p>Search through lost and found reports.</p>
+
+            <div class="search-box">
+
+                <input type="text"
+                    id="homeSearch"
+                    placeholder="Search for phone, wallet, books..."
+                    oninput="homeSearchItems()">
+
+                <button onclick="showPage('lost')">
+                    🔍 Search
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-section">
+
+            <div class="stat-card">
+                <h2 id="totalReports">0</h2>
+                <p>Total Reports</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="totalLost">0</h2>
+                <p>Lost Items</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="totalFound">0</h2>
+                <p>Found Items</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="totalReturned">0</h2>
+                <p>Returned Items</p>
+            </div>
+
+        </section>
+
+
+        <!-- RECENT LOST -->
+
+        <section class="items-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Recently Lost Items</h2>
+                    <p>Help students find their missing belongings.</p>
+                </div>
+
+                <button class="text-button"
+                    onclick="showPage('lost')">
+                    View All →
+                </button>
+
+            </div>
+
+            <div id="homeLostItems" class="items-grid"></div>
+
+        </section>
+
+
+        <!-- RECENT FOUND -->
+
+        <section class="items-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Recently Found Items</h2>
+                    <p>See what other students have discovered.</p>
+                </div>
+
+                <button class="text-button"
+                    onclick="showPage('found')">
+                    View All →
+                </button>
+
+            </div>
+
+            <div id="homeFoundItems" class="items-grid"></div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+
+        <section class="how-section">
+
+            <h2>How It Works</h2>
+
+            <p>Three simple steps to recover your belongings.</p>
+
+            <div class="how-grid">
+
+                <div class="how-card">
+                    <div>📝</div>
+                    <h3>01. Report</h3>
+                    <p>Register and submit your lost or found item details.</p>
+                </div>
+
+                <div class="how-card">
+                    <div>🔍</div>
+                    <h3>02. Search</h3>
+                    <p>Browse reports and identify your missing belongings.</p>
+                </div>
+
+                <div class="how-card">
+                    <div>🤝</div>
+                    <h3>03. Recover</h3>
+                    <p>Submit a claim and complete the verification process.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- LOST ITEMS PAGE -->
+
+    <main id="lost" class="page">
+
+        <section class="page-header">
+
+            <h1>Lost Items</h1>
+
+            <p>Find belongings reported missing by students.</p>
+
+        </section>
+
+        <section class="filter-section">
+
+            <input type="text"
+                id="lostSearch"
+                placeholder="Search lost items..."
+                oninput="renderItems('lost')">
+
+            <select id="lostCategory"
+                onchange="renderItems('lost')">
+
+                <option value="">All Categories</option>
+                <option>Electronics</option>
+                <option>Books</option>
+                <option>Accessories</option>
+                <option>Documents</option>
+                <option>Clothing</option>
+                <option>Other</option>
+
+            </select>
+
+        </section>
+
+        <div id="lostItems" class="items-grid"></div>
+
+    </main>
+
+
+    <!-- FOUND ITEMS PAGE -->
+
+    <main id="found" class="page">
+
+        <section class="page-header">
+
+            <h1>Found Items</h1>
+
+            <p>Browse items found by students and staff.</p>
+
+        </section>
+
+        <section class="filter-section">
+
+            <input type="text"
+                id="foundSearch"
+                placeholder="Search found items..."
+                oninput="renderItems('found')">
+
+            <select id="foundCategory"
+                onchange="renderItems('found')">
+
+                <option value="">All Categories</option>
+                <option>Electronics</option>
+                <option>Books</option>
+                <option>Accessories</option>
+                <option>Documents</option>
+                <option>Clothing</option>
+                <option>Other</option>
+
+            </select>
+
+        </section>
+
+        <div id="foundItems" class="items-grid"></div>
+
+    </main>
+
+
+    <!-- REPORT ITEM PAGE -->
+
+    <main id="report" class="page">
+
+        <section class="form-container">
+
+            <h1>Report an Item</h1>
+
+            <p>Share information about a lost or found item.</p>
+
+            <form id="reportForm">
+
+                <label>Item Name</label>
+
+                <input type="text"
+                    id="itemName"
+                    maxlength="80"
+                    required
+                    placeholder="Example: Samsung Mobile">
+
+                <label>Report Type</label>
+
+                <select id="itemType" required>
+
+                    <option value="">Select Type</option>
+                    <option value="lost">Lost Item</option>
+                    <option value="found">Found Item</option>
+
+                </select>
+
+                <label>Category</label>
+
+                <select id="itemCategory" required>
+
+                    <option value="">Select Category</option>
+                    <option>Electronics</option>
+                    <option>Books</option>
+                    <option>Accessories</option>
+                    <option>Documents</option>
+                    <option>Clothing</option>
+                    <option>Other</option>
+
+                </select>
+
+                <label>Description</label>
+
+                <textarea id="itemDescription"
+                    maxlength="1000"
+                    required
+                    placeholder="Describe the item and its identifying features..."></textarea>
+
+                <label>Upload Item Image</label>
+
+                <input type="file"
+                    id="itemImage"
+                    accept="image/jpeg,image/png,image/webp">
+
+                <label>Date</label>
+
+                <input type="date"
+                    id="itemDate"
+                    required>
+
+                <label>General Location</label>
+
+                <input type="text"
+                    id="itemLocation"
+                    maxlength="100"
+                    required
+                    placeholder="Example: College Library">
+
+                <button type="submit" class="btn-primary full-button">
+                    Submit Report
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- REGISTRATION PAGE -->
+
+    <main id="register" class="page">
+
+        <section class="form-container">
+
+            <h1>Create Student Account</h1>
+
+            <p>Join the student Lost & Found community.</p>
+
+            <form id="registerForm">
+
+                <label>Full Name</label>
+
+                <input type="text"
+                    id="registerName"
+                    maxlength="80"
+                    required>
+
+                <label>Email Address</label>
+
+                <input type="email"
+                    id="registerEmail"
+                    required>
+
+                <label>Password</label>
+
+                <input type="password"
+                    id="registerPassword"
+                    minlength="8"
+                    required>
+
+                <label>Confirm Password</label>
+
+                <input type="password"
+                    id="confirmPassword"
+                    minlength="8"
+                    required>
+
+                <button class="btn-primary full-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="form-bottom">
+                Already registered?
+                <a href="#" onclick="showPage('login')">Login</a>
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- LOGIN PAGE -->
+
+    <main id="login" class="page">
+
+        <section class="form-container">
+
+            <h1>Welcome Back!</h1>
+
+            <p>Login to your student account.</p>
+
+            <form id="loginForm">
+
+                <label>Email Address</label>
+
+                <input type="email"
+                    id="loginEmail"
+                    required>
+
+                <label>Password</label>
+
+                <input type="password"
+                    id="loginPassword"
+                    required>
+
+                <button class="btn-primary full-button">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="form-bottom">
+                Don't have an account?
+                <a href="#" onclick="showPage('register')">Register</a>
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- MY REPORTS -->
+
+    <main id="myreports" class="page">
+
+        <section class="page-header">
+
+            <h1>My Reports</h1>
+
+            <p>Manage your submitted reports.</p>
+
+        </section>
+
+        <div id="myReportsContainer" class="items-grid"></div>
+
+    </main>
+
+
+    <!-- MY CLAIMS -->
+
+    <main id="claims" class="page">
+
+        <section class="page-header">
+
+            <h1>My Claim Requests</h1>
+
+            <p>Track the status of your claim requests.</p>
+
+        </section>
+
+        <div id="myClaimsContainer" class="items-grid"></div>
+
+    </main>
+
+
+    <!-- ADMIN DASHBOARD -->
+
+    <main id="admin" class="page">
+
+        <section class="page-header">
+
+            <h1>Admin Dashboard</h1>
+
+            <p>Manage student reports and claim requests.</p>
+
+        </section>
+
+        <section class="stats-section">
+
+            <div class="stat-card">
+                <h2 id="adminReports">0</h2>
+                <p>Total Reports</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="pendingReports">0</h2>
+                <p>Pending Reports</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="pendingClaims">0</h2>
+                <p>Pending Claims</p>
+            </div>
+
+        </section>
+
+        <h2 class="admin-heading">Manage Reports</h2>
+
+        <div id="adminReportsContainer"></div>
+
+        <h2 class="admin-heading">Manage Claims</h2>
+
+        <div id="adminClaimsContainer"></div>
+
+    </main>
+
+
+    <!-- ITEM DETAILS MODAL -->
+
+    <div id="itemModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <button class="modal-close"
+                onclick="closeModal()">×</button>
+
+            <div id="modalContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <h2>🔎 Lost & Found</h2>
+                <p>Connecting students with their lost belongings.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="#" onclick="showPage('home')">Home</a>
+                <a href="#" onclick="showPage('lost')">Lost Items</a>
+                <a href="#" onclick="showPage('found')">Found Items</a>
+                <a href="#" onclick="showPage('report')">Report Item</a>
+            </div>
+
+            <div>
+                <h3>About</h3>
+                <p>Student Community Portal</p>
+                <p>Built for educational purposes.</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Lost & Found Student Community Portal.
+            All Rights Reserved.
+        </div>
+
+    </footer>
+
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
